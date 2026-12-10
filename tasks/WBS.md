@@ -3,7 +3,7 @@
 ## Milestones
 
 ### Milestone 1: Project Setup and Configuration
-- **Status:** todo
+- **Status:** done
 - **Priority:** medium
 - **Due:** N/A
 
@@ -30,8 +30,12 @@ Mongoose.
 Cors.
 
 
+#### Tasks
+- [x] **Requirement Analysis & Documentation** (done) — high priority
+- [x] **Environment Setup** (done) — high priority
+
 ### Milestone 2: Backend Development
-- **Status:** todo
+- **Status:** done
 - **Priority:** medium
 - **Due:** N/A
 
@@ -63,8 +67,13 @@ Error Handling:
 • Return appropriate error responses with relevant error messages and HTTP status codes.
 
 
+#### Tasks
+- [x] **User Authentication Module** (done) — high priority
+- [x] **Booking Logic Implementation** (done) — high priority
+- [x] **Admin API Development** (done) — medium priority
+
 ### Milestone 3: Database Integration
-- **Status:** todo
+- **Status:** done
 - **Priority:** medium
 - **Due:** N/A
 
@@ -82,8 +91,12 @@ Create Schemas & Models.
 The schemas are looks like for the Application. 
                     
 
+#### Tasks
+- [x] **Database Schema Design** (done) — high priority
+- [x] **Data Access Layer Implementation** (done) — high priority
+
 ### Milestone 4: Frontend Development
-- **Status:** todo
+- **Status:** done
 - **Priority:** medium
 - **Due:** N/A
 
@@ -103,11 +116,21 @@ The schemas are looks like for the Application.
 • Implement data binding. 
 
 
+#### Tasks
+- [x] **UI/UX Design & Prototyping** (done) — medium priority
+- [x] **Client-Side Feature Development** (done) — high priority
+- [x] **API Integration** (done) — high priority
+
 ### Milestone 5: Project Implementation
-- **Status:** todo
+- **Status:** done
 - **Priority:** medium
 - **Due:** N/A
 
 Finally, after finishing coding the projects we run the whole project to test it’s working process and look for bugs. Now, let’s have a final look at the working of our  Darshan Ease.
 
+
+#### Tasks
+- [x] **System Testing & QA** (done) — high priority
+- [x] **Deployment** (done) — high priority
+- [x] **Final Project Documentation** (done) — medium priority
 
