@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --saffron: #c2410c;
+    --maroon: #7c1d24;
+    --gold: #d97706;
+    --cream: #fffbf5;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--cream);
+    color: #1c1917;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  /* High-contrast accessible focus ring (WCAG 2.1 AA) */
+  :focus-visible {
+    outline: 3px solid #b45309;
+    outline-offset: 2px;
+  }
+
+  /* Non-intrusive form validation styling (Modern Web Guidance) */
+  input:user-invalid,
+  select:user-invalid,
+  textarea:user-invalid {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 1px #dc2626;
+  }
+}
+
+/* Native <dialog> Top-Layer Modal Rules (Modern Web Guidance) */
+dialog.de-modal {
+  padding: 0;
+  border: 0;
+  border-radius: 1.25rem;
+  max-width: min(94vw, 42rem);
+  width: 100%;
+  max-height: 90dvh;
+  margin: auto;
+  background: #ffffff;
+  color: #1c1917;
+  box-shadow: 0 25px 60px -15px rgba(28, 25, 23, 0.35);
+  overflow: hidden;
+}
+
+dialog.de-modal[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.de-modal:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.de-modal::backdrop {
+  background: rgba(28, 25, 23, 0.62);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Container-Query Responsive Data Table (Modern Web Guidance) */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(560px, 75vh);
+  container-type: inline-size;
+  border-radius: 1rem;
+  border: 1px solid #e7e5e4;
+  background: #ffffff;
+}
+
+.de-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.de-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: #faf5ee;
+}
+
+.de-table thead th {
+  padding: 0.875rem 1rem;
+  font-weight: 700;
+  color: #44403c;
+  border-bottom: 1px solid #e7e5e4;
+  white-space: nowrap;
+}
+
+.de-table tbody th,
+.de-table tbody td {
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid #f5f5f4;
+  vertical-align: middle;
+}
+
+.de-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  background: #ffffff;
+  font-weight: 600;
+  color: #1c1917;
+  z-index: 1;
+}
+
+@container (width < 640px) {
+  .de-table,
+  .de-table thead,
+  .de-table tbody,
+  .de-table tr,
+  .de-table th,
+  .de-table td {
+    display: block;
+  }
+
+  .de-table thead {
+    display: none;
+  }
+
+  .de-table tr {
+    margin: 0.75rem;
+    border: 1px solid #e7e5e4;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background: #ffffff;
+  }
+
+  .de-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: #fef3c7;
+    border-bottom: 1px solid #fde68a;
+  }
+
+  .de-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .de-table tbody td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #57534e;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+}
+
+/* Print Styles for Digital QR E-Pass & 80G Donation Receipt */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .printable-pass,
+  .printable-pass * {
+    visibility: visible;
+  }
+  .printable-pass {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    padding: 1.5rem;
+    background: #ffffff !important;
+    box-shadow: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
